@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hamam für zwei</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and warm: a personal invitation
+   IDEA a reserved hamam ticket: marble, Iznik tile, copper bowls, steam
+   PICTURE domed hamam room with light stars, heated marble stone, steam rising
+   COLOUR marble white ground, Iznik turquoise leads, cobalt supports, coral accent; night = deep teal
+   TYPE Marcellus + Figtree
+   LAYOUT ticket card: scene band on top, title + facts beside the timeline; phone stacks title, scene, facts, choice */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f3,#08242a);--card:light-dark(#ffffff,#0e3139);--ink:light-dark(#10282d,#eaf4f2);--soft:light-dark(#4a6267,#a9c4c2);--tq:light-dark(#0b7480,#3fc0c8);--cb:light-dark(#1d3f8f,#8fa9ef);--co:light-dark(#d4452a,#ff7a5c);--line:light-dark(#d3e2e0,#1f4a52);--tint:light-dark(#e3f1f0,#123b43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-block:clamp(16px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.ticket{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.scene{position:relative;height:clamp(220px,34vw,340px);background:var(--tint)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:absolute;right:clamp(12px,3vw,28px);top:clamp(12px,3vw,24px);background:var(--co);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;transform:rotate(4deg)}
+.body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,4vw,40px)}
+h1{font:400 clamp(34px,5vw,52px)/1.05 Marcellus,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:17px;color:var(--soft);margin:0 0 22px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--tint);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:13px;color:var(--tq);font-weight:700}
+.fact span{font-size:16px;font-weight:600}
+h2{font:400 26px/1.15 Marcellus,Georgia,serif;margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:84px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:74px 20px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0}
+.tl time{font-weight:700;color:var(--soft);font-size:14px;white-space:nowrap;padding-top:1px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--tq);margin:4px 0 0 4px;position:relative;z-index:1}
+.tl li.hi .dot{background:var(--co);border-color:var(--co)}
+.tl strong{display:block;font-weight:600}
+.tl small{color:var(--soft);font-size:14px}
+.perf{height:0;border-top:2px dashed var(--line);margin:0 clamp(20px,4vw,40px)}
+.choose{padding:clamp(20px,4vw,40px)}
+.choose p.q{font:400 clamp(24px,3.4vw,32px)/1.15 Marcellus,Georgia,serif;margin:0 0 6px}
+.hint{color:var(--soft);margin:0 0 18px}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.wkb{border:1px solid var(--line);border-radius:14px;padding:10px}
+.wkb>div{font-size:13px;color:var(--soft);margin-bottom:6px;font-weight:600}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.day,.slot{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:44px;font-weight:600;font-size:15px}
+.day:hover,.slot:hover{border-color:var(--tq)}
+.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.slot small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.answers{display:flex;gap:10px;flex-wrap:wrap}
+.yes{background:var(--co);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:17px;min-height:48px}
+.yes:disabled{opacity:.45;cursor:not-allowed}
+.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:600;min-height:48px}
+.alt:hover{border-color:var(--cb)}
+.result{margin-top:20px;background:var(--tint);border-radius:16px;padding:18px}
+.result p{margin:0 0 12px;font-size:17px}
+.send{display:inline-block;background:#1f9d55;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;margin-right:8px}
+.copy{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;color:var(--ink);font-weight:600}
+.planb{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border:1.5px solid var(--cb);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.planb h3{font:400 24px/1.15 Marcellus,Georgia,serif;margin:0 0 6px;color:var(--cb)}
+.planb ol{margin:0;padding-left:20px}
+.planb li{margin-bottom:6px}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin:18px 0 0}
+.steam{animation:rise 7s ease-in-out infinite;transform-box:fill-box}
+.steam.b{animation-delay:-2.3s}.steam.c{animation-delay:-4.6s}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}30%{opacity:.7}100%{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.steam{animation:none;opacity:.5}}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.planb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fact span{font-size:15px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<article class="ticket">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax slice" id="scene">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6e4"/><stop offset="1" stop-color="#f4f8f6"/></linearGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccfcd"/><stop offset="1" stop-color="#d8ecea"/></linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e3e1"/></linearGradient>
+        <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e59a5a"/><stop offset="1" stop-color="#a5552a"/></linearGradient>
+        <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></linearGradient>
+        <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="#0b7480"/>
+          <path d="M20 4 L26 14 L36 20 L26 26 L20 36 L14 26 L4 20 L14 14Z" fill="#f4f8f6"/>
+          <circle cx="20" cy="20" r="4" fill="#d4452a"/>
+          <circle cx="0" cy="0" r="5" fill="#1d3f8f"/><circle cx="40" cy="0" r="5" fill="#1d3f8f"/><circle cx="0" cy="40" r="5" fill="#1d3f8f"/><circle cx="40" cy="40" r="5" fill="#1d3f8f"/>
+        </pattern>
+        <symbol id="star" viewBox="-10 -10 20 20"><path d="M0-9 2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" fill="#fffbe8"/></symbol>
+      </defs>
+      <rect width="900" height="340" fill="url(#wall)"/>
+      <path d="M90 140 Q450 -150 810 140Z" fill="url(#dome)"/>
+      <g id="stars"></g>
+      <g id="rays" opacity=".55"></g>
+      <g fill="#b9dbd8">
+        <path d="M40 300 V170 Q40 120 95 120 Q150 120 150 170 V300Z"/>
+        <path d="M750 300 V170 Q750 120 805 120 Q860 120 860 170 V300Z"/>
+      </g>
+      <g fill="#a7cfcc">
+        <path d="M60 300 V178 Q60 140 95 140 Q130 140 130 178 V300Z"/>
+        <path d="M770 300 V178 Q770 140 805 140 Q840 140 840 178 V300Z"/>
+      </g>
+      <rect x="0" y="140" width="900" height="16" fill="url(#tile)" opacity=".9"/>
+      <path d="M240 262 L300 222 H600 L660 262Z" fill="#ffffff"/>
+      <path d="M240 262 H660 V292 H240Z" fill="url(#stone)"/>
+      <path d="M240 292 H660 L640 304 H260Z" fill="#c4d3d1"/>
+      <path d="M330 236 q40 -6 80 4 M480 232 q50 8 90 -2" stroke="#d6e1df" stroke-width="2" fill="none"/>
+      <g id="towels">
+        <rect x="300" y="236" width="86" height="18" rx="5" fill="#d4452a"/>
+        <rect x="300" y="242" width="86" height="3" fill="#fff" opacity=".8"/><rect x="300" y="248" width="86" height="2" fill="#fff" opacity=".6"/>
+        <rect x="306" y="222" width="76" height="16" rx="5" fill="#1d3f8f"/>
+        <rect x="306" y="228" width="76" height="3" fill="#fff" opacity=".8"/>
+      </g>
+      <g transform="translate(520 232)">
+        <ellipse cx="30" cy="22" rx="34" ry="6" fill="#0b2a30" opacity=".12"/>
+        <path d="M0 0 H60 Q56 22 30 22 Q4 22 0 0Z" fill="url(#copper)"/>
+        <ellipse cx="30" cy="0" rx="30" ry="6" fill="#f0b47c"/>
+        <ellipse cx="30" cy="0" rx="22" ry="3.5" fill="#bfe6ea"/>
+      </g>
+      <g transform="translate(600 238)">
+        <path d="M0 0 h12 l-2 14 h-8z" fill="#ffffff" opacity=".75" stroke="#c48a4e"/>
+        <path d="M1 4 h10 l-1.4 9 h-7.2z" fill="#b8431f"/>
+        <path d="M18 0 h12 l-2 14 h-8z" fill="#ffffff" opacity=".75" stroke="#c48a4e"/>
+        <path d="M19 4 h10 l-1.4 9 h-7.2z" fill="#b8431f"/>
+      </g>
+      <g fill="#ffffff">
+        <path class="steam" d="M380 220 q-14 -20 0 -40 q14 -20 0 -40 q-8 -12 0 -22 l8 0 q-8 10 0 22 q14 20 0 40 q-14 20 0 40z" opacity=".6"/>
+        <path class="steam b" d="M470 214 q-14 -20 0 -40 q14 -20 0 -40 q-8 -12 0 -22 l8 0 q-8 10 0 22 q14 20 0 40 q-14 20 0 40z" opacity=".6"/>
+        <path class="steam c" d="M550 222 q-14 -20 0 -40 q14 -20 0 -40 q-8 -12 0 -22 l8 0 q-8 10 0 22 q14 20 0 40 q-14 20 0 40z" opacity=".6"/>
+      </g>
+      <rect x="0" y="304" width="900" height="36" fill="url(#tile)"/>
+    </svg>
+    <div class="stamp">Reserviert für 2</div>
+  </div>
+
+  <div class="body">
+    <div>
+      <h1>Ein Tag im Hamam, nur wir zwei</h1>
+      <p class="lead">Ich lade dich ein: Dampf, warmer Marmor, Peeling, Schaummassage und danach Tee und Nichtstun. Du musst nur sagen, wann du Zeit hast.</p>
+      <div class="facts">
+        <div class="fact"><b>Wo</b><span>Hamam Baden</span></div>
+        <div class="fact"><b>Anreise</b><span>30 Min mit dem Auto</span></div>
+        <div class="fact"><b>Das Ritual</b><span>ca. 2–3 Stunden</span></div>
+        <div class="fact"><b>Wann</b><span>Ein Wochenende im Dezember</span></div>
+        <div class="fact"><b>Mitnehmen</b><span>Badesachen, Flipflops</span></div>
+        <div class="fact"><b>Kosten für dich</b><span>Nichts</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Unser Tag</h2>
+      <ol class="tl">
+        <li><time>0:00</time><span class="dot"></span><div><strong>Abfahrt in Wien</strong><small>Ich hol dich ab, Musik an</small></div></li>
+        <li><time>0:30</time><span class="dot"></span><div><strong>Ankommen in Baden</strong><small>Umziehen, Tuch umbinden</small></div></li>
+        <li><time>0:45</time><span class="dot"></span><div><strong>Dampfbad und warme Güsse</strong><small>Langsam aufwärmen</small></div></li>
+        <li class="hi"><time>1:30</time><span class="dot"></span><div><strong>Peeling und Schaummassage</strong><small>Auf dem heißen Marmorstein</small></div></li>
+        <li><time>2:30</time><span class="dot"></span><div><strong>Tee und Ruhe</strong><small>Liegen, reden, gar nichts tun</small></div></li>
+        <li><time>3:30</time><span class="dot"></span><div><strong>Kurpark Baden</strong><small>Spaziergang an der frischen Luft. Muss nicht sein, vielleicht sind wir dann eh zu müde 😄</small></div></li>
+        <li><time>4:30</time><span class="dot"></span><div><strong>Heuriger am Heimweg</strong><small>Essen in Gumpoldskirchen</small></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="perf"></div>
+
+  <section class="choose" aria-labelledby="q">
+    <p class="q" id="q">Wann hast du Zeit?</p>
+    <p class="hint">Such dir einen Tag und eine Tageszeit aus, den Rest mach ich.</p>
+    <div class="wk" id="weekends"></div>
+    <div class="slots" id="slots">
+      <button class="slot" data-s="Vormittag" aria-pressed="false">Vormittag<small>Abfahrt 9:30 Uhr</small></button>
+      <button class="slot" data-s="Nachmittag" aria-pressed="true">Nachmittag<small>Abfahrt 13:30 Uhr</small></button>
+      <button class="slot" data-s="Abend" aria-pressed="false">Abend<small>Abfahrt 16:30 Uhr</small></button>
+    </div>
+    <div class="answers">
+      <button class="yes" id="yes" disabled>Ja, ich bin dabei</button>
+      <button class="alt" id="showB">Lieber was anderes</button>
+    </div>
+    <div class="result" id="result" hidden>
+      <p id="msg"></p>
+      <a class="send" id="wa" href="#">Per WhatsApp an mich schicken</a>
+      <button class="copy" id="copy">Text kopieren</button>
+    </div>
+
+    <div class="planb" id="planb" hidden>
+      <div>
+        <h3>Plan B: Kunst und Thermen</h3>
+        <p style="margin:0">Ein ganzer Tag in der Slowakei, etwa 1 Stunde 15 Minuten mit dem Auto.</p>
+      </div>
+      <div>
+        <ol>
+          <li><strong>Danubiana</strong>, ein Kunstmuseum auf einer Halbinsel in der Donau</li>
+          <li><strong>Thermalpark Dunajská Streda</strong>, mit Becken, Saunen und Massage</li>
+          <li>Abends zurück nach Wien</li>
+        </ol>
+        <button class="yes" id="yesB" style="margin-top:12px" disabled>Plan B nehmen</button>
+      </div>
+    </div>
+  </section>
+</article>
+<p class="foot">Gilt für ein Wochenende vom 4. bis 20. Dezember. Ich reserviere, sobald du Ja sagst.</p>
+</div>
+
+<script>
+{
+  const sv=document.getElementById('scene');
+  const ns='http://www.w3.org/2000/svg';
+  const stars=sv.querySelector('#stars'),rays=sv.querySelector('#rays');
+  const pts=[[340,60,9],[400,38,10],[450,30,11],[500,38,10],[560,60,9],[300,96,8],[600,96,8],[380,82,7],[520,82,7],[450,70,8]];
+  stars.innerHTML=pts.map(p=>`<use href="#star" x="${p[0]-p[2]}" y="${p[1]-p[2]}" width="${p[2]*2}" height="${p[2]*2}"/>`).join('');
+  rays.innerHTML=[[400,38],[450,30],[500,38]].map((p,i)=>`<path d="M${p[0]-6} ${p[1]} L${p[0]+6} ${p[1]} L${p[0]+40+i*10-30} 262 L${p[0]-40+i*10-30} 262Z" fill="url(#ray)"/>`).join('');
+
+  const wkEl=document.getElementById('weekends');
+  const WT=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const fmtD=d=>d.getDate()+'. Dez.';
+  const fmtL=d=>WT[d.getDay()]+', '+d.getDate()+'. Dezember';
+  const START={Vormittag:9*60+30,Nachmittag:13*60+30,Abend:16*60+30};
+  const OFF=[0,30,45,90,150,210,270];
+  const setTimes=()=>{document.querySelectorAll('.tl time').forEach((t,i)=>{const m=START[slot]+OFF[i];t.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' Uhr'})};
+  const weeks=[4,11,18].map(f=>[0,1,2].map(k=>new Date(2026,11,f+k)));
+  const short=['Fr','Sa','So'];
+  wkEl.innerHTML=weeks.map((ds,w)=>`<div class="wkb"><div>${fmtD(ds[0])} bis ${fmtD(ds[2])}</div><div class="days">${ds.map((d,k)=>`<button class="day" aria-pressed="false" data-i="${w}-${k}">${short[k]} ${d.getDate()}.</button>`).join('')}</div></div>`).join('');
+
+  let day=null,slot='Nachmittag',plan='A';
+  const yes=document.getElementById('yes'),yesB=document.getElementById('yesB');
+  const update=()=>{yes.disabled=!day;yesB.disabled=!day};
+  wkEl.addEventListener('click',e=>{
+    const b=e.target.closest('.day');if(!b)return;
+    wkEl.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    const [w,k]=b.dataset.i.split('-').map(Number);day=weeks[w][k];update();
+  });
+  document.getElementById('slots').addEventListener('click',e=>{
+    const b=e.target.closest('.slot');if(!b)return;
+    document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');slot=b.dataset.s;setTimes();
+  });
+  setTimes();
+  const res=document.getElementById('result'),msg=document.getElementById('msg'),wa=document.getElementById('wa');
+  let text='';
+  const answer=p=>{
+    plan=p;
+    const what=p==='A'?'Hamam in Baden':'Plan B: Danubiana und Thermalpark';
+    text=`Ja, ich bin dabei! ${what} am ${fmtL(day)}, ${slot}.`;
+    msg.textContent=text;
+    wa.href='https://wa.me/436766863400?text='+encodeURIComponent(text);
+    res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  yes.addEventListener('click',()=>answer('A'));
+  yesB.addEventListener('click',()=>answer('B'));
+  document.getElementById('showB').addEventListener('click',()=>{const pb=document.getElementById('planb');pb.hidden=!pb.hidden});
+  document.getElementById('copy').addEventListener('click',async e=>{
+    try{await navigator.clipboard.writeText(text);e.target.textContent='Kopiert'}catch(err){e.target.textContent='Bitte Text oben markieren'}
+  });
+}
+</script>
+</body>
+</html>
