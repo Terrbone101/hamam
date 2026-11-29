@@ -174,7 +174,7 @@ button{font:inherit;cursor:pointer}
 
   <section class="choose" aria-labelledby="q">
     <p class="q" id="q">Wann hast du Zeit?</p>
-    <p class="hint">Such dir einen Tag und eine Tageszeit aus, den Rest mach ich.</p>
+    <p class="hint">1. Tippe auf einen Tag. 2. Wähle die Tageszeit. 3. Tippe auf „Ja, ich bin dabei“ und schick mir die Nachricht per WhatsApp.</p>
     <div class="wk" id="weekends"></div>
     <div class="slots" id="slots">
       <button class="slot" data-s="Vormittag" aria-pressed="false">Vormittag<small>Abfahrt 9:30 Uhr</small></button>
@@ -182,7 +182,7 @@ button{font:inherit;cursor:pointer}
       <button class="slot" data-s="Abend" aria-pressed="false">Abend<small>Abfahrt 16:30 Uhr</small></button>
     </div>
     <div class="answers">
-      <button class="yes" id="yes" disabled>Ja, ich bin dabei</button>
+      <button class="yes" id="yes">Ja, ich bin dabei</button>
       <button class="alt" id="showB">Lieber was anderes</button>
     </div>
     <div class="result" id="result" hidden>
@@ -202,7 +202,7 @@ button{font:inherit;cursor:pointer}
           <li><strong>Thermalpark Dunajská Streda</strong>, mit Becken, Saunen und Massage</li>
           <li>Abends zurück nach Wien</li>
         </ol>
-        <button class="yes" id="yesB" style="margin-top:12px" disabled>Plan B nehmen</button>
+        <button class="yes" id="yesB" style="margin-top:12px">Plan B nehmen</button>
       </div>
     </div>
   </section>
@@ -232,7 +232,8 @@ button{font:inherit;cursor:pointer}
 
   let day=null,slot='Nachmittag',plan='A';
   const yes=document.getElementById('yes'),yesB=document.getElementById('yesB');
-  const update=()=>{yes.disabled=!day;yesB.disabled=!day};
+  const hint=document.querySelector('.hint');
+  const update=()=>{hint.textContent='Super! Jetzt noch die Tageszeit wählen und auf „Ja, ich bin dabei“ tippen.';hint.style.color='';};
   wkEl.addEventListener('click',e=>{
     const b=e.target.closest('.day');if(!b)return;
     wkEl.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -248,6 +249,7 @@ button{font:inherit;cursor:pointer}
   const res=document.getElementById('result'),msg=document.getElementById('msg'),wa=document.getElementById('wa');
   let text='';
   const answer=p=>{
+    if(!day){hint.textContent='👆 Bitte zuerst oben einen Tag antippen (z. B. „Sa 12.“).';hint.style.color='var(--co)';hint.scrollIntoView({behavior:'smooth',block:'center'});return}
     plan=p;
     const what=p==='A'?'Hamam in Baden':'Plan B: Danubiana und Thermalpark';
     text=`Ja, ich bin dabei! ${what} am ${fmtL(day)}, ${slot}.`;
